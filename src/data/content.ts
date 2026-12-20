@@ -1,17 +1,17 @@
 export const navLinks = [
-	{ href: "#inicio", label: "Inicio" },
-	{ href: "#sobre-mi", label: "Sobre mí" },
-	{ href: "#servicios", label: "Servicios" },
-	{ href: "#proyectos", label: "Proyectos" },
-	{ href: "#proceso", label: "Proceso" },
-	{ href: "#contacto", label: "Contacto" },
+	{ href: "/#inicio", label: "Inicio" },
+	{ href: "/#sobre-mi", label: "Sobre mí" },
+	{ href: "/#servicios", label: "Servicios" },
+	{ href: "/#proyectos", label: "Proyectos" },
+	{ href: "/#proceso", label: "Proceso" },
+	{ href: "/#contacto", label: "Contacto" },
 ];
 
 export const heroPills = [
-	{ className: "pill-ui", dot: "green", label: "Diseño UI/UX" },
+	{ className: "pill-ui", dot: "green", label: "UI Design" },
 	{ className: "pill-design-systems", dot: "pink", label: "Design Systems" },
-	{ className: "pill-figma", dot: "teal", label: "Figma & Framer" },
-	{ className: "pill-prototyping", dot: "slate", label: "Prototipado Interactivo" },
+	{ className: "pill-figma", dot: "teal", label: "UX Research" },
+	{ className: "pill-prototyping", dot: "slate", label: "Prototyping" },
 ];
 
 export const certifications = [
@@ -21,40 +21,40 @@ export const certifications = [
 ];
 
 export const favoriteTools = [
-	{ dot: "pink", label: "Figma (Design Systems)" },
+	{ dot: "pink", label: "Figma & FigJam (UI, wireframes y prototipos)" },
+	{ dot: "mint", label: "Maze & Notion (UX Research)" },
 	{ dot: "lavender", label: "Framer (Interacciones)" },
-	{ dot: "mint", label: "Notion & Maze (UX Research)" },
 ];
 
 export const services = [
 	{
 		icon: "📱",
-		title: "Diseño UI/UX",
-		description: "Experiencias intuitivas y cautivadoras que guían al usuario sin esfuerzo.",
+		title: "UI Design & Design Systems",
+		description: "Interfaces web y móviles claras y consistentes, con componentes reutilizables que permiten crecer sin perder coherencia.",
 		points: [
-			"Prototipado interactivo (Web & Mobile)",
-			"Diseño de interfaces y Design Systems",
-			"Pruebas de usabilidad e investigación",
+			"Diseño de interfaces web y móvil",
+			"Design Systems y librerías de componentes",
+			"Prototipos interactivos en Figma",
 		],
 	},
 	{
-		icon: "🎨",
-		title: "Branding e Identidad Visual",
-		description: "Marcas memorables y coherentes que conectan a nivel emocional con su audiencia.",
+		icon: "🔍",
+		title: "UX Research & Wireframing",
+		description: "Entiendo a tus usuarios antes de diseñar, para que cada pantalla responda a una necesidad real.",
 		points: [
-			"Diseño de logotipo y manual de marca",
-			"Estrategia y personalidad de marca",
-			"Materiales gráficos y contenido digital",
+			"Investigación de usuarios y competencia",
+			"Arquitectura de la información y flujos",
+			"Wireframes y pruebas de usabilidad",
 		],
 	},
 	{
 		icon: "💻",
-		title: "Diseño Web & Digital",
-		description: "Presencia digital cuidada, moderna y optimizada para la conversión.",
+		title: "Responsive Web Design",
+		description: "Sitios y landing pages que comunican tu propuesta con claridad y funcionan bien en cualquier pantalla.",
 		points: [
-			"Diseño de Landing Pages de alta conversión",
-			"Sitios Web 100% Responsivos",
-			"Gráficos publicitarios y piezas de impacto",
+			"Landing pages enfocadas en conversión",
+			"Diseño responsive para móvil, tablet y escritorio",
+			"Especificaciones claras para desarrollo",
 		],
 	},
 ];
@@ -64,24 +64,24 @@ export const processSteps = [
 		className: "process-discover",
 		title: "Planificación y Descubrimiento",
 		description:
-			"Profundizamos en las metas del negocio, el problema que buscamos resolver y el impacto deseado antes de crear.",
+			"Entiendo los objetivos del negocio, a las personas que usarán el producto y el problema real a resolver, con entrevistas y análisis de la competencia.",
 	},
 	{
 		className: "process-define",
 		title: "Concepto y Estrategia",
 		description:
-			"Investigación de usuarios y competencia, arquitectura de la información y dirección creativa de la solución.",
+			"Convierto lo aprendido en una dirección clara: necesidades prioritarias, arquitectura de la información y flujos de usuario.",
 	},
 	{
 		className: "process-design",
 		title: "Diseño y Desarrollo",
 		description:
-			"Transformamos el concepto en prototipos interactivos, maquetas de alta fidelidad e iteración con feedback.",
+			"Paso de wireframes a interfaces de alta fidelidad y prototipos interactivos, iterando con feedback en cada ronda.",
 	},
 	{
 		className: "process-prototype",
 		title: "Implementación y Optimización",
 		description:
-			"Preparación de especificaciones, entrega para desarrollo y optimización post-lanzamiento para asegurar el éxito.",
+			"Valido el prototipo con usuarios, ajusto lo que no funciona y entrego especificaciones claras para que desarrollo lo implemente fielmente.",
 	},
 ];

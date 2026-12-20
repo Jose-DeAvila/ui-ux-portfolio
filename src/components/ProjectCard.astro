@@ -1,21 +1,25 @@
 ---
 import { Image } from "astro:assets";
 import type { Project } from "../data/projects";
+import { caseStudies } from "../data/case-studies";
 
 interface Props {
 	project: Project;
 }
 
 const { project } = Astro.props;
+
+// Con caso de estudio, la tarjeta lleva a la página interna; el prototipo queda como enlace secundario.
+const caseStudyHref = project.slug && caseStudies[project.slug] ? `/proyectos/${project.slug}/` : undefined;
+const external = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
 <article class:list={["project-card", { "project-card--wide": project.wide }]}>
 	<a
 		class="project-cover-link"
-		href={project.url}
-		target="_blank"
-		rel="noopener noreferrer"
-		aria-label={`Ver prototipo de ${project.title} en Figma`}
+		href={caseStudyHref ?? project.url}
+		{...(caseStudyHref ? {} : external)}
+		aria-label={caseStudyHref ? `Ver caso de estudio de ${project.title}` : `Ver prototipo de ${project.title} en Figma`}
 	>
 		<Image
 			class="project-cover"
@@ -35,7 +39,18 @@ const { project } = Astro.props;
 			<p>{project.description}</p>
 		</div>
 		<div class="project-links">
-			<a href={project.url} target="_blank" rel="noopener noreferrer" class="link-btn">Ver proyecto ✨</a>
+			{
+				caseStudyHref ? (
+					<>
+						<a href={caseStudyHref} class="link-btn">Ver caso de estudio ✨</a>
+						<a href={project.url} {...external} class="link-btn link-btn--secondary">
+							Prototipo en Figma ↗
+						</a>
+					</>
+				) : (
+					<a href={project.url} {...external} class="link-btn">Ver proyecto ✨</a>
+				)
+			}
 		</div>
 	</div>
 </article>
