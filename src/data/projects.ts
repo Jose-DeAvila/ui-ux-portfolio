@@ -1,9 +1,9 @@
 import type { ImageMetadata } from "astro";
-import softly from "../assets/portfolio/softly.png";
-import lotoapp from "../assets/portfolio/app_loteria.png";
-import cartoonNetwork from "../assets/portfolio/cartoonnetwork.png";
-import harryPotter from "../assets/portfolio/harrypotter.png";
-import zenskin from "../assets/portfolio/foto-proyecto-zenskin.png";
+import softly from "../assets/portfolio/softly.webp";
+import lotoapp from "../assets/portfolio/app_loteria.webp";
+import cartoonNetwork from "../assets/portfolio/cartoonnetwork.webp";
+import harryPotter from "../assets/portfolio/harrypotter.webp";
+import zenskin from "../assets/portfolio/foto-proyecto-zenskin.webp";
 
 export interface Project {
 	title: string;
