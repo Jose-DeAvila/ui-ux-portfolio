@@ -34,6 +34,13 @@ body {
     font-weight: 600;
 }
 
+/* Foco visible al navegar con teclado */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #c86b85;
+    outline-offset: 3px;
+}
+
 h1,
 h2,
 h3 {
@@ -1715,6 +1722,15 @@ section[id] {
 @media (max-width: 600px) {
     .hero-content h1 {
         font-size: 2.6rem;
+    }
+
+    .hero-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-actions .btn {
+        white-space: nowrap;
     }
 
     .hero-image-wrapper {

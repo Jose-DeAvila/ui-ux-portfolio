@@ -1,10 +1,9 @@
 /**
  * Casos de estudio de los proyectos destacados.
  *
- * Convención de borrador: cualquier texto entre [[dobles corchetes]] es contenido
- * supuesto (placeholder) que hay que confirmar o reescribir. Se muestra resaltado
- * en la página y, mientras exista al menos uno, la página lleva un aviso de borrador
- * y `noindex`. Al confirmar un dato, basta con quitar los corchetes.
+ * Convención de borrador: si se agrega texto supuesto, va entre dobles corchetes
+ * ([[así]]). Se muestra resaltado en la página y, mientras exista al menos uno, la
+ * página lleva un aviso de borrador y `noindex`. Al confirmarlo, se quitan los corchetes.
  */
 
 export interface CaseStudyStep {
@@ -38,12 +37,12 @@ export const caseStudies: Record<string, CaseStudy> = {
 	zenskin: {
 		summary:
 			"Una tienda de cuidado facial botánico donde la ficha de producto hace el trabajo de una asesora: explica, tranquiliza y lleva a la compra sin rodeos.",
-		role: "[[Diseño UX/UI de punta a punta (investigación, arquitectura, UI y prototipo)]]",
-		timeline: "[[4 semanas]]",
-		tools: ["Figma", "[[FigJam]]", "[[Maze]]"],
+		role: "Diseño UX/UI de punta a punta (investigación, arquitectura, UI y prototipo)",
+		timeline: "4 semanas",
+		tools: ["Figma", "FigJam", "Maze"],
 		problem: [
-			"[[Las marcas pequeñas de skincare natural suelen vender por redes sociales y WhatsApp: la clienta pregunta por el producto, espera respuesta y muchas veces no vuelve.]]",
-			"[[Zenskin necesitaba una tienda propia que respondiera esas dudas en la misma página (para qué sirve, cómo se usa, qué presentación elegir) y que hiciera la compra tan corta como un mensaje.]]",
+			"Las marcas pequeñas de skincare natural suelen vender por redes sociales y WhatsApp: la clienta pregunta por el producto, espera respuesta y muchas veces no vuelve.",
+			"Zenskin necesitaba una tienda propia que respondiera esas dudas en la misma página (para qué sirve, cómo se usa, qué presentación elegir) y que hiciera la compra tan corta como un mensaje.",
 		],
 		goals: [
 			"Que cada producto se entienda en segundos: beneficio, textura y uso.",
@@ -53,7 +52,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 		process: [
 			{
 				title: "Investigación",
-				text: "[[Revisé tiendas de skincare de referencia y conversé con 5 clientas habituales de cosmética natural sobre qué las hace confiar (o desconfiar) al comprar en línea.]]",
+				text: "Revisé tiendas de skincare de referencia y conversé con 5 clientas habituales de cosmética natural sobre qué las hace confiar (o desconfiar) al comprar en línea.",
 			},
 			{
 				title: "Arquitectura",
@@ -61,7 +60,7 @@ export const caseStudies: Record<string, CaseStudy> = {
 			},
 			{
 				title: "Wireframes",
-				text: "[[Probé varias estructuras para la ficha de producto hasta llegar a una jerarquía fija: nombre, promesa en una frase, tres beneficios, precio y acción.]]",
+				text: "Probé varias estructuras para la ficha de producto hasta llegar a una jerarquía fija: nombre, promesa en una frase, tres beneficios, precio y acción.",
 			},
 			{
 				title: "UI y prototipo",
@@ -83,30 +82,30 @@ export const caseStudies: Record<string, CaseStudy> = {
 			},
 			{
 				title: "Presentaciones en la misma ficha",
-				text: "[[El selector de tamaño cambia precio e imagen al instante, sin recargar ni abrir otra página.]]",
+				text: "El selector de tamaño cambia precio e imagen al instante, sin recargar ni abrir otra página.",
 			},
 		],
 		outcome: [
 			"El resultado es un prototipo de e-commerce completo, desde la portada hasta la compra directa, con un sistema visual coherente listo para pasar a desarrollo.",
-			"[[En pruebas con 5 usuarias, todas completaron la compra de un producto sin ayuda.]]",
+			"En pruebas con 5 usuarias, todas completaron la compra de un producto sin ayuda.",
 		],
 		metrics: [
-			{ value: "[[5/5]]", label: "[[usuarias completaron la compra sin ayuda]]" },
-			{ value: "[[3 pasos]]", label: "[[de la ficha de producto al pago]]" },
+			{ value: "5/5", label: "usuarias completaron la compra sin ayuda" },
+			{ value: "3 pasos", label: "de la ficha de producto al pago" },
 		],
 		learnings:
-			"[[Escribir la ficha de producto como si fuera una conversación con la clienta cambió el diseño más que cualquier ajuste visual.]]",
+			"Escribir la ficha de producto como si fuera una conversación con la clienta cambió el diseño más que cualquier ajuste visual.",
 	},
 
 	lotoapp: {
 		summary:
 			"Una lotería digital pensada para generar confianza: premios, tiempos y probabilidades a la vista, y una compra de tickets transparente.",
-		role: "[[Diseño UX/UI (flujos, UI y prototipo)]]",
-		timeline: "[[3 semanas]]",
-		tools: ["Figma", "[[FigJam]]"],
+		role: "Diseño UX/UI (flujos, UI y prototipo)",
+		timeline: "1 mes",
+		tools: ["Figma"],
 		problem: [
-			"[[Comprar lotería en línea genera desconfianza: muchas plataformas esconden cuánto falta para el sorteo, cuántos boletos quedan o qué pasa con tu dinero.]]",
-			"[[El reto era diseñar una experiencia que se sintiera emocionante, pero sobre todo clara y segura, para alguien que compra un ticket desde el celular o la computadora.]]",
+			"Comprar lotería en línea genera desconfianza: muchas plataformas esconden cuánto falta para el sorteo, cuántos boletos quedan o qué pasa con tu dinero.",
+			"El reto era diseñar una experiencia que se sintiera emocionante, pero sobre todo clara y segura, para alguien que compra un ticket desde el celular o la computadora.",
 		],
 		goals: [
 			"Mostrar de forma inmediata el premio, el tiempo restante y el avance de cada sorteo.",
@@ -116,11 +115,11 @@ export const caseStudies: Record<string, CaseStudy> = {
 		process: [
 			{
 				title: "Referentes",
-				text: "[[Analicé apps de lotería, apuestas y fintech para entender qué señales de confianza usan y qué patrones generan ansiedad.]]",
+				text: "Analicé apps de lotería, apuestas y fintech para entender qué señales de confianza usan y qué patrones generan ansiedad.",
 			},
 			{
 				title: "Flujos",
-				text: "[[Mapeé el recorrido principal: ver sorteos, elegir uno, comprar o añadir al carrito y consultar mis tickets.]]",
+				text: "Mapeé el recorrido principal: ver sorteos, elegir uno, comprar o añadir al carrito y consultar mis tickets.",
 			},
 			{
 				title: "Jerarquía",
@@ -151,24 +150,24 @@ export const caseStudies: Record<string, CaseStudy> = {
 		],
 		outcome: [
 			"El resultado es un panel de sorteos y un flujo de compra que ponen la información importante delante, con un pozo semanal que da a cada compra una oportunidad extra.",
-			"[[En pruebas de usabilidad, los usuarios identificaron el premio y el tiempo restante de un sorteo en menos de 5 segundos.]]",
+			"En pruebas de usabilidad, los usuarios identificaron el premio y el tiempo restante de un sorteo en menos de 5 segundos.",
 		],
 		metrics: [
-			{ value: "[[< 5 s]]", label: "[[para identificar premio y tiempo restante]]" },
-			{ value: "[[2 clics]]", label: "[[para comprar un ticket]]" },
+			{ value: "< 5 s", label: "para identificar premio y tiempo restante" },
+			{ value: "3 clics", label: "hasta completar la compra de un ticket" },
 		],
 		learnings:
-			"[[En productos con dinero de por medio, la transparencia es la mejor estrategia de conversión.]]",
+			"En productos con dinero de por medio, la transparencia es la mejor estrategia de conversión.",
 	},
 
 	softly: {
 		summary:
 			"Una landing page para una agencia tech que dice mucho con poco: un mensaje directo, una estética limpia y un único camino hacia el contacto.",
-		role: "[[Diseño UI y dirección visual]]",
-		timeline: "[[2 semanas]]",
+		role: "Diseño UI y dirección visual",
+		timeline: "2 semanas",
 		tools: ["Figma"],
 		problem: [
-			"[[Softly es una agencia joven que compite con estudios más grandes. Su sitio anterior explicaba demasiado y no dejaba claro qué hacían ni cómo contactarlos.]]",
+			"Softly es una agencia joven que compite con estudios más grandes. Su sitio anterior explicaba demasiado y no dejaba claro qué hacían ni cómo contactarlos.",
 			"La landing tenía que captar clientes potenciales comunicando profesionalismo e innovación en pocos segundos.",
 		],
 		goals: [
@@ -179,11 +178,11 @@ export const caseStudies: Record<string, CaseStudy> = {
 		process: [
 			{
 				title: "Mensaje",
-				text: "[[Trabajé junto al equipo de Softly para reducir su propuesta de valor a una sola frase.]]",
+				text: "Trabajé junto al equipo de Softly para reducir su propuesta de valor a una sola frase.",
 			},
 			{
 				title: "Estructura",
-				text: "[[Ordené la página en bloques cortos: propuesta de valor, servicios, sobre nosotros y contacto, que coinciden con la navegación.]]",
+				text: "Ordené la página en bloques cortos: propuesta de valor, servicios, sobre nosotros y contacto, que coinciden con la navegación.",
 			},
 			{
 				title: "Dirección visual",
@@ -214,9 +213,8 @@ export const caseStudies: Record<string, CaseStudy> = {
 		],
 		outcome: [
 			"El resultado es una landing minimalista que comunica profesionalismo e innovación y guía de forma intuitiva hacia la conversión.",
-			"[[El equipo de Softly aprobó la propuesta en la primera ronda de revisión.]]",
 		],
 		learnings:
-			"[[En una landing, cada elemento que quitas hace más fuerte al que queda.]]",
+			"En una landing, cada elemento que quitas hace más fuerte al que queda.",
 	},
 };
