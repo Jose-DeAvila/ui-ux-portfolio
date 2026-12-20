@@ -14,7 +14,7 @@ interface Props {
 const {
 	title = "Maitee Batista — Diseñadora UI/UX en Santo Domingo, República Dominicana ✨",
 	description = "Portafolio de Maitee Batista, diseñadora UI/UX en Santo Domingo. Investigación de usuarios, wireframes, prototipos y diseño de interfaces web y móviles centradas en las personas.",
-	image = "/foto_perfil.png",
+	image = "/og-image.jpg",
 	canonical,
 	noindex = false,
 } = Astro.props;
@@ -22,13 +22,14 @@ const {
 const siteUrl = Astro.site?.toString().replace(/\/$/, "") ?? "https://maiteebatista.site";
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, Astro.site ?? siteUrl).toString();
 const socialImage = new URL(image, Astro.site ?? siteUrl).toString();
+const personImage = new URL("/foto_perfil.jpg", Astro.site ?? siteUrl).toString();
 
 const personSchema = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	name: "Maitee Batista",
 	url: siteUrl,
-	image: socialImage,
+	image: personImage,
 	jobTitle: "UI/UX Designer",
 	description,
 	address: {
