@@ -20,9 +20,9 @@ There is no test suite or linter configured.
 Single-page Astro 5 portfolio (Spanish, "V2" magical/pastel design). `src/pages/index.astro` composes the section components (`Header`, `Hero`, `About`, `Services`, `Projects`, `Process`, `Contact`, `Footer`) inside `src/layouts/Layout.astro`. There are no other routes.
 
 - **Layout.astro** owns the `<head>` (SEO, Open Graph, JSON-LD, GTM, Google Fonts), renders `Background.astro` (decorative sky + sparkle container) and loads `src/scripts/effects.ts`. Edit meta tags here, not in components.
-- **Styling** is one hand-written global stylesheet, `src/styles/global.css` (plain CSS with custom properties). Tailwind is no longer used by the site.
+- **Styling** is one hand-written global stylesheet, `src/styles/global.css` (plain CSS with custom properties). There is no Tailwind or other CSS framework.
 - **Content as data.** Repeated content lives in `src/data/content.ts` (nav, services, process steps, certifications) and `src/data/projects.ts` (projects, with imported images). Components map over these arrays.
-- **Images** are in `src/assets/portfolio/` and rendered with `astro:assets` `<Image>`. `public/` holds `favicon.svg`, `og-image.jpg`, `robots.txt`.
+- **Images** are in `src/assets/portfolio/` and rendered with `astro:assets` `<Image>`. `public/` holds `favicon.svg`, `foto_perfil.png` (the Open Graph image), `robots.txt`.
 - **Scroll reveal:** sections with class `reveal` start hidden and get `active` from `effects.ts` when scrolled into view.
 
 ## Contact form
