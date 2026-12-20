@@ -1,0 +1,196 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../../layouts/Layout.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import RichText from "../../components/case-study/RichText.astro";
+import { projects, type Project } from "../../data/projects";
+import { caseStudies, type CaseStudy } from "../../data/case-studies";
+
+export function getStaticPaths() {
+	return projects
+		.filter((project) => project.slug && caseStudies[project.slug])
+		.map((project) => ({
+			params: { slug: project.slug },
+			props: { project, study: caseStudies[project.slug!] },
+		}));
+}
+
+interface Props {
+	project: Project;
+	study: CaseStudy;
+}
+
+const { project, study } = Astro.props;
+
+// Mientras quede algún [[placeholder]], la página se marca como borrador y no se indexa.
+const isDraft = JSON.stringify(study).includes("[[");
+const strip = (text: string) => text.replace(/\[\[|\]\]/g, "");
+
+const others = projects.filter((p) => p.slug && p.slug !== project.slug && caseStudies[p.slug]);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<Layout
+	title={`${project.title} — Caso de estudio | Maitee Batista`}
+	description={strip(study.summary)}
+	image={project.image.src}
+	noindex={isDraft}
+>
+	<Header />
+	<main id="inicio" class="case-study">
+		<a class="cs-back" href="/#proyectos">← Volver a proyectos</a>
+
+		{
+			isDraft && (
+				<p class="cs-draft-banner" role="note">
+					<strong>Borrador.</strong> Los textos <mark class="cs-placeholder">resaltados</mark> son supuestos y hay que
+					confirmarlos o reescribirlos antes de publicar.
+				</p>
+			)
+		}
+
+		<header class="cs-hero">
+			<div class="card-badges">
+				{project.badges.map((badge) => <span class="badge-tech">{badge}</span>)}
+			</div>
+			<h1>{project.title}</h1>
+			<p class="cs-summary"><RichText text={study.summary} /></p>
+
+			<dl class="cs-meta">
+				<div>
+					<dt>Rol</dt>
+					<dd><RichText text={study.role} /></dd>
+				</div>
+				<div>
+					<dt>Duración</dt>
+					<dd><RichText text={study.timeline} /></dd>
+				</div>
+				<div>
+					<dt>Herramientas</dt>
+					<dd>
+						{
+							study.tools.map((tool, i) => (
+								<>
+									{i > 0 && ", "}
+									<RichText text={tool} />
+								</>
+							))
+						}
+					</dd>
+				</div>
+			</dl>
+
+			<a class="btn btn-dark" href={project.url} target="_blank" rel="noopener noreferrer">
+				Ver prototipo en Figma ↗
+			</a>
+		</header>
+
+		<figure class="cs-cover">
+			<Image
+				src={project.image}
+				alt={project.imageAlt}
+				widths={[640, 1040, 1600]}
+				sizes="(max-width: 1100px) 100vw, 1040px"
+				loading="eager"
+			/>
+		</figure>
+
+		<section class="cs-section reveal" aria-labelledby="cs-problema">
+			<span class="section-tag">01 · El problema</span>
+			<h2 id="cs-problema">El reto</h2>
+			<div class="cs-two-col">
+				<div class="cs-prose">
+					{study.problem.map((paragraph) => <p><RichText text={paragraph} /></p>)}
+				</div>
+				<div class="cs-goals">
+					<h3>Objetivos</h3>
+					<ul>
+						{study.goals.map((goal) => <li><RichText text={goal} /></li>)}
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<section class="cs-section reveal" aria-labelledby="cs-proceso">
+			<span class="section-tag">02 · El proceso</span>
+			<h2 id="cs-proceso">Cómo lo resolví</h2>
+			<ol class="cs-steps">
+				{
+					study.process.map((step, i) => (
+						<li class="cs-step">
+							<span class="cs-step-number" aria-hidden="true">{pad(i + 1)}</span>
+							<h3>{step.title}</h3>
+							<p><RichText text={step.text} /></p>
+						</li>
+					))
+				}
+			</ol>
+
+			<h3 class="cs-subheading">Decisiones de diseño</h3>
+			<div class="cs-decisions">
+				{
+					study.decisions.map((decision) => (
+						<article class="cs-decision">
+							<h4>{decision.title}</h4>
+							<p><RichText text={decision.text} /></p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="cs-section reveal" aria-labelledby="cs-resultado">
+			<span class="section-tag">03 · El resultado</span>
+			<h2 id="cs-resultado">Qué se logró</h2>
+			<div class="cs-prose">
+				{study.outcome.map((paragraph) => <p><RichText text={paragraph} /></p>)}
+			</div>
+
+			{
+				study.metrics && study.metrics.length > 0 && (
+					<ul class="cs-metrics">
+						{study.metrics.map((metric) => (
+							<li>
+								<span class="cs-metric-value"><RichText text={metric.value} /></span>
+								<span class="cs-metric-label"><RichText text={metric.label} /></span>
+							</li>
+						))}
+					</ul>
+				)
+			}
+
+			{
+				study.learnings && (
+					<blockquote class="cs-learning">
+						<span>Lo que aprendí</span>
+						<p><RichText text={study.learnings} /></p>
+					</blockquote>
+				)
+			}
+		</section>
+
+		{
+			others.length > 0 && (
+				<nav class="cs-more reveal" aria-label="Otros casos de estudio">
+					<h2>Más casos de estudio</h2>
+					<div class="cs-more-grid">
+						{others.map((other) => (
+							<a class="cs-more-card" href={`/proyectos/${other.slug}/`}>
+								<Image src={other.image} alt="" widths={[480, 800]} sizes="(max-width: 700px) 100vw, 480px" loading="lazy" />
+								<span>{other.title} →</span>
+							</a>
+						))}
+					</div>
+				</nav>
+			)
+		}
+
+		<section class="cs-cta reveal">
+			<h2>¿Tienes un proyecto en mente? ✨</h2>
+			<p>Cuéntame qué necesitas y lo diseñamos juntos.</p>
+			<a class="btn btn-dark" href="/#contacto">¡Hablemos! 👋</a>
+		</section>
+	</main>
+	<Footer />
+</Layout>

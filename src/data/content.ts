@@ -1,10 +1,10 @@
 export const navLinks = [
-	{ href: "#inicio", label: "Inicio" },
-	{ href: "#sobre-mi", label: "Sobre mí" },
-	{ href: "#servicios", label: "Servicios" },
-	{ href: "#proyectos", label: "Proyectos" },
-	{ href: "#proceso", label: "Proceso" },
-	{ href: "#contacto", label: "Contacto" },
+	{ href: "/#inicio", label: "Inicio" },
+	{ href: "/#sobre-mi", label: "Sobre mí" },
+	{ href: "/#servicios", label: "Servicios" },
+	{ href: "/#proyectos", label: "Proyectos" },
+	{ href: "/#proceso", label: "Proceso" },
+	{ href: "/#contacto", label: "Contacto" },
 ];
 
 export const heroPills = [

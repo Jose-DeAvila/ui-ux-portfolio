@@ -1262,6 +1262,378 @@ section[id] {
 }
 
 /* ========================================================
+   CASOS DE ESTUDIO (/proyectos/<slug>/)
+   ======================================================== */
+.link-btn--secondary {
+    color: var(--text-muted);
+}
+
+.case-study {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 130px 24px 40px;
+}
+
+.cs-back {
+    display: inline-block;
+    margin-bottom: 24px;
+    color: #b54a62;
+    font-weight: 700;
+    font-size: 0.92rem;
+    text-decoration: none;
+}
+
+.cs-back:hover {
+    text-decoration: underline;
+}
+
+.cs-placeholder {
+    background: var(--pastel-yellow);
+    color: inherit;
+    border-bottom: 2px dashed #d9a93a;
+    padding: 0 2px;
+    border-radius: 3px;
+}
+
+.cs-draft-banner {
+    margin-bottom: 28px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    background: #fffaf0;
+    border: 1px dashed #d9a93a;
+    color: var(--text-main);
+    font-size: 0.9rem;
+}
+
+.cs-hero {
+    max-width: 760px;
+}
+
+.cs-hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    margin: 4px 0 16px;
+}
+
+.cs-summary {
+    font-size: 1.12rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 28px;
+}
+
+.cs-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.cs-meta dt {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #b54a62;
+    margin-bottom: 4px;
+}
+
+.cs-meta dd {
+    font-size: 0.92rem;
+}
+
+.cs-cover {
+    margin: 56px 0 24px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #f3edec;
+    box-shadow: var(--card-shadow);
+    border: var(--border-soft);
+}
+
+.cs-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cs-section {
+    padding: 64px 0 8px;
+}
+
+.cs-section h2 {
+    font-size: 2rem;
+    margin: 12px 0 24px;
+}
+
+.cs-two-col {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.cs-prose {
+    max-width: 680px;
+}
+
+.cs-prose p {
+    font-weight: 500;
+    font-size: 1.02rem;
+}
+
+.cs-prose p + p {
+    margin-top: 14px;
+}
+
+.cs-goals {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 22px 24px;
+    box-shadow: var(--card-shadow);
+    border: var(--border-soft);
+}
+
+.cs-goals h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.cs-goals ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.cs-goals li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+.cs-goals li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #c86b85;
+}
+
+.cs-steps {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cs-step {
+    background: var(--card-bg);
+    border-radius: 20px;
+    padding: 22px;
+    box-shadow: var(--card-shadow);
+    border: var(--border-soft);
+}
+
+.cs-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--pastel-lavender);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 0.95rem;
+    margin-bottom: 12px;
+}
+
+.cs-step h3,
+.cs-decision h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+}
+
+.cs-step p,
+.cs-decision p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+.cs-subheading {
+    font-size: 1.4rem;
+    margin: 48px 0 18px;
+}
+
+.cs-decisions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.cs-decision {
+    padding: 20px 22px;
+    border-radius: 18px;
+    background: rgba(255, 227, 232, 0.35);
+    border-left: 4px solid var(--pastel-pink-dark);
+}
+
+.cs-metrics {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.cs-metrics li {
+    flex: 1 1 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    border: var(--border-soft);
+}
+
+.cs-metric-value {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    color: #794451;
+    line-height: 1.2;
+}
+
+.cs-metric-label {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.cs-learning {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-radius: 20px;
+    background: var(--pastel-lavender);
+}
+
+.cs-learning span {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #6f5a8a;
+    margin-bottom: 6px;
+}
+
+.cs-learning p {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.45;
+}
+
+.cs-more {
+    padding: 72px 0 8px;
+}
+
+.cs-more h2 {
+    font-size: 1.6rem;
+    margin-bottom: 18px;
+}
+
+.cs-more-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cs-more-card {
+    display: block;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    border: var(--border-soft);
+    text-decoration: none;
+    color: var(--text-main);
+    transition: transform 0.3s ease;
+}
+
+.cs-more-card:hover {
+    transform: translateY(-4px);
+}
+
+.cs-more-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top center;
+}
+
+.cs-more-card span {
+    display: block;
+    padding: 14px 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+}
+
+.cs-cta {
+    margin: 72px 0 24px;
+    padding: 48px 24px;
+    text-align: center;
+    border-radius: 28px;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    border: var(--border-soft);
+}
+
+.cs-cta h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.cs-cta p {
+    color: var(--text-muted);
+    margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+    .cs-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cs-two-col {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .case-study {
+        padding-top: 110px;
+    }
+
+    .cs-meta,
+    .cs-steps,
+    .cs-decisions,
+    .cs-more-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cs-section h2 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-more-card {
+        transition: none;
+    }
+}
+
+/* ========================================================
    RESPONSIVIDAD
    ======================================================== */
 @media (max-width: 950px) {

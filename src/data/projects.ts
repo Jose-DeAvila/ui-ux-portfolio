@@ -6,6 +6,8 @@ import harryPotter from "../assets/portfolio/harrypotter.png";
 import zenskin from "../assets/portfolio/foto-proyecto-zenskin.png";
 
 export interface Project {
+	/** Si el proyecto tiene caso de estudio, vive en /proyectos/<slug>/ (ver case-studies.ts). */
+	slug?: string;
 	title: string;
 	description: string;
 	url: string;
@@ -17,6 +19,7 @@ export interface Project {
 
 export const projects: Project[] = [
 	{
+		slug: "softly",
 		title: "Landing Page para Agencia Tech 'Softly'",
 		description:
 			"Diseñada para captar clientes potenciales mediante un mensaje directo y minimalista. Una composición visual que comunica profesionalismo e innovación guiando intuitivamente hacia la conversión.",
@@ -27,6 +30,7 @@ export const projects: Project[] = [
 		wide: true,
 	},
 	{
+		slug: "lotoapp",
 		title: "LotoApp: Lotería Digital",
 		description:
 			"Diseño de interfaz con jerarquía clara que genera confianza y simplifica la compra de tickets de forma transparente, moderna y atractiva.",
@@ -55,6 +59,7 @@ export const projects: Project[] = [
 		badges: ["Storytelling", "Landing Page"],
 	},
 	{
+		slug: "zenskin",
 		title: "Zenskin Botánica",
 		description:
 			"Experiencia de cuidado facial con ficha de producto interactiva, selección fluida de presentaciones y flujo de compra directa optimizado.",

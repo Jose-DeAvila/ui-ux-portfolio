@@ -1,0 +1,24 @@
+---
+/**
+ * Pinta un texto de caso de estudio. Lo que va entre [[dobles corchetes]] es
+ * contenido supuesto y se resalta como placeholder hasta que se confirme.
+ */
+interface Props {
+	text: string;
+}
+
+const { text } = Astro.props;
+const parts = text.split(/\[\[(.+?)\]\]/);
+---
+
+{
+	parts.map((part, i) =>
+		i % 2 === 1 ? (
+			<mark class="cs-placeholder" title="Contenido supuesto: confirmar o reescribir">
+				{part}
+			</mark>
+		) : (
+			part
+		),
+	)
+}
